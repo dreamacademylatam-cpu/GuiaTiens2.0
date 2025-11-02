@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Guía TIENS Perú</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <meta name="theme-color" content="#1f8b4c">
+</head>
+<body>
+  <header class="hero">
+    <div class="chips">
+      <span class="chip">PERÚ</span>
+      <span class="chip">Guía TIENS Perú</span>
+      <span class="chip">PWA</span>
+    </div>
+    <h1>Guía TIENS Perú</h1>
+    <div class="search-row">
+      <input id="search" placeholder="Buscar por nombre, código, beneficio o ingrediente..." />
+      <div class="toggle">
+        <button id="btnAfiliado" class="active">Afiliado</button>
+        <button id="btnPublico">Público</button>
+      </div>
+      <button id="btnInstall" class="ghost">Instalar</button>
+    </div>
+    <nav class="tabs">
+      <button id="tabProductos" class="active">Productos</button>
+      <button id="tabTratamientos">Tratamientos</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="filters">
+      <div>
+        <label>Categoría</label>
+        <select id="categoria">
+          <option value="todos">Todas</option>
+          <option value="suplementos">Suplementos</option>
+          <option value="bebidas">Bebidas</option>
+          <option value="cuidadoPersonal">Cuidado personal</option>
+        </select>
+      </div>
+      <div>
+        <label>Condición</label>
+        <select id="condicion">
+          <option value="">Todas</option>
+          <option value="inmunidad">Inmunidad</option>
+          <option value="peso">Peso</option>
+          <option value="gastritis">Gastritis</option>
+          <option value="vph">VPH</option>
+          <option value="diabetes">Diabetes</option>
+          <option value="osteoporosis">Huesos</option>
+          <option value="salud-bucal">Salud bucal</option>
+          <option value="niños">Niños</option>
+          <option value="energia">Energía</option>
+          <option value="cardiovascular">Cardiovascular</option>
+          <option value="prostata">Próstata</option>
+        </select>
+      </div>
+    </section>
+
+    <section id="listaProductos" class="grid"></section>
+    <section id="listaTratamientos" class="grid hidden"></section>
+  </main>
+
+  <footer class="foot">© Guía TIENS Perú • PWA offline</footer>
+
+  <template id="tplProducto">
+    <article class="card">
+      <div class="badges">
+        <span class="badge code"></span>
+        <span class="badge pts"></span>
+      </div>
+      <h3 class="title"></h3>
+      <div class="price"></div>
+      <div class="benefits"></div>
+      <div class="actions">
+        <button class="whatsapp">WhatsApp</button>
+        <button class="ver">Ver más</button>
+      </div>
+    </article>
+  </template>
+
+  <template id="tplTratamiento">
+    <article class="card">
+      <div class="title-row">
+        <h3 class="title"></h3>
+        <div class="price sm"></div>
+      </div>
+      <div class="mini">Productos: <span class="prods"></span></div>
+      <div class="mini">Protocolo: <span class="proto"></span></div>
+      <div class="mini">Consejos: <span class="tips"></span></div>
+      <div class="actions">
+        <button class="whatsapp">WhatsApp</button>
+        <button class="pdf">PDF</button>
+      </div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
